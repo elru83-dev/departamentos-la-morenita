@@ -223,7 +223,7 @@ a.btn[aria-disabled=true]{background:var(--linea);color:var(--tinta-suave);point
   </form>
   <p class="err-t" id="bErr" hidden></p>
  </div>
- <div class="arte" aria-hidden="true"><div class="fr a" style="background-image:url(/fotos/a1c-1.jpg)"></div><div class="fr b" style="background-image:url(/fotos/d10-1.jpg)"></div><div class="fr c" style="background-image:url(/fotos/a12-1.jpg)"></div></div>
+ <div class="arte" aria-hidden="true"><div class="fr a" style="background-image:url(/fotos/a1c-1.jpg?v=f8bdadb2)"></div><div class="fr b" style="background-image:url(/fotos/d10-1.jpg?v=f8bdadb2)"></div><div class="fr c" style="background-image:url(/fotos/a12-1.jpg?v=f8bdadb2)"></div></div>
 </div></div>
 
 <section class="band sec" id="departamentos"><div class="in">
@@ -275,6 +275,8 @@ a.btn[aria-disabled=true]{background:var(--linea);color:var(--tinta-suave);point
 <script>
 "use strict";
 /* Planilla de precios: pegar acá el enlace CSV publicado de Google Sheets (Archivo > Compartir > Publicar en la web > CSV). Vacío: usa los precios de abajo. */
+/* Versión de las fotos: cambiarla cada vez que se reemplaza una foto, para que los navegadores no muestren la vieja. */
+const V='f8bdadb2';
 const PLANILLA_CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vRifXIaowyCV9z3zO_-gUu4OrgH9JfKUcLIlHPQptAX7GMhW-cj1j_NOYt9ZoVU5asITI51pEg853Le/pub?gid=1951936406&single=true&output=csv';
 /*LOGIC*/
 const WA='5491153232271';
@@ -336,7 +338,7 @@ function tarifas(){const m=U.find(u=>u.s==='m'&&T[u.id].ver)||U[0],t=T[m.id];
 function lista(){const n=dif(B.in,B.out);$('#rng').textContent=`${fc(B.in)} al ${fc(B.out)} · ${noches(n)}`;
  $('#filt').innerHTML=FIL.map(([k,t])=>`<button type="button" data-f="${k}" aria-pressed="${k===filtro}">${t}</button>`).join('');
  $('#lista').innerHTML=U.filter(u=>T[u.id].ver&&(filtro==='todos'||u.g===filtro)).map(u=>{const t=T[u.id],q=cotizar(t,n,B.g,false,B.in),pr=promoActiva(t,B.in);
- return`<article class="card"><div class="foto" data-r="${u.id}" style="cursor:pointer"><img src="/fotos/th-${u.id}.jpg" alt="${esc(u.nom)}, ${esc(u.tipo)}" loading="lazy"><span class="ct">${FOTOS[u.id].length} fotos</span>${pr?`<span class="est promo">−${t.pct} %${t.ley?' · '+esc(t.ley):''}</span>`:''}</div><div class="cu"><h3>${u.nom}</h3><p class="sm mut">${u.tipo}${u.s==='m'?' · '+u.ub:''}</p><p class="sm">${u.det}</p><div class="chips">${u.eq.slice(0,4).map(e=>`<span class="chip">${e}</span>`).join('')}</div><div class="pie"><div>${q.desc?`<div class="antes num">${$f(q.base)}</div>`:''}<div class="pr num">${$f(q.total)}</div><div class="sm mut">${noches(n)}</div></div><button class="btn" data-r="${u.id}">Cotizar</button></div></div></article>`}).join('')}
+ return`<article class="card"><div class="foto" data-r="${u.id}" style="cursor:pointer"><img src="/fotos/th-${u.id}.jpg?v=${V}" alt="${esc(u.nom)}, ${esc(u.tipo)}" loading="lazy"><span class="ct">${FOTOS[u.id].length} fotos</span>${pr?`<span class="est promo">−${t.pct} %${t.ley?' · '+esc(t.ley):''}</span>`:''}</div><div class="cu"><h3>${u.nom}</h3><p class="sm mut">${u.tipo}${u.s==='m'?' · '+u.ub:''}</p><p class="sm">${u.det}</p><div class="chips">${u.eq.slice(0,4).map(e=>`<span class="chip">${e}</span>`).join('')}</div><div class="pie"><div>${q.desc?`<div class="antes num">${$f(q.base)}</div>`:''}<div class="pr num">${$f(q.total)}</div><div class="sm mut">${noches(n)}</div></div><button class="btn" data-r="${u.id}">Cotizar</button></div></div></article>`}).join('')}
 /* diálogo de cotización */
 let S=null;const dlg=$('#dlg');
 function abrir(id){S={u:id,in:B.in,out:B.out,g:B.g,coch:false,mes:B.in.slice(0,7),lb:null};dibu();if(!dlg.open)dlg.showModal()}
@@ -354,12 +356,12 @@ function dibu(){const u=uDe(S.u),t=T[u.id],fo=FOTOS[u.id],gs=document.querySelec
   <div class="sena"><div class="lin"><span>${q.total100?'Pago total para reservar':'Seña del 30 %'}</span><span>${$f(q.sena)}</span></div>${q.saldo?`<div class="lin"><span>Saldo al ingresar</span><span>${$f(q.saldo)}</span></div>`:'<p class="sm mut">Estadías de una o dos noches se abonan completas.</p>'}</div>
   <p class="sm mut">Podés cambiar la fecha o pedir la devolución hasta el ${fc(add(S.in,-3))} a las 12:00.</p>`;
   wa=`https://wa.me/${WA}?text=${encodeURIComponent(mensaje(u,n,q))}`}
- dlg.innerHTML=`<div class="dl"><div class="gal">${fo.map((f,i)=>`<button type="button" data-g="${i}" aria-label="Ampliar foto ${i+1}"><img src="/fotos/${f}" alt="${esc(u.nom)}, foto ${i+1}"></button>`).join('')}</div>
+ dlg.innerHTML=`<div class="dl"><div class="gal">${fo.map((f,i)=>`<button type="button" data-g="${i}" aria-label="Ampliar foto ${i+1}"><img src="/fotos/${f}?v=${V}" alt="${esc(u.nom)}, foto ${i+1}"></button>`).join('')}</div>
  <section><div class="dh"><div><h3>${u.nom}</h3><p class="sm mut">${u.tipo}${u.s==='m'?' · '+u.ub:''}</p></div></div><p class="sm">${u.det}</p><div class="chips">${u.eq.map(e=>`<span class="chip">${e}</span>`).join('')}</div>
  <div class="mes"><button type="button" data-m="-1" aria-label="Mes anterior" ${S.mes<=HOY.slice(0,7)?'disabled':''}>‹</button><b>${new Intl.DateTimeFormat('es-AR',{month:'long',year:'numeric'}).format(pd(S.mes+'-01'))}</b><button type="button" data-m="1" aria-label="Mes siguiente">›</button></div><div class="cal">${calH()}</div><div class="ley"><span><i style="background:var(--terracota-oscuro)"></i>Entrada y salida</span><span><i style="background:var(--rosa-claro)"></i>Tus noches</span></div></section>
  <section><div class="dh"><p class="etq">Tu estadía</p><button class="x" data-c aria-label="Cerrar">×</button></div><div class="campo"><label for="rG">Huéspedes</label><select class="inp" id="rG">${[1,2,3].map(g=>`<option value="${g}" ${g===S.g?'selected':''}>${g} ${g===1?'huésped':'huéspedes'}${g===3?' (adicional)':''}</option>`).join('')}</select></div><label class="chk"><input type="checkbox" id="rC" ${S.coch?'checked':''}>Sumar cochera (${$f(t.coch)} por noche)</label>${listo?`<p class="sm"><b>${fc(S.in)}</b> al <b>${fc(S.out)}</b></p>`:''}${res}
  <a class="btn wa-btn" ${listo?`href="${wa}" target="_blank" rel="noopener"`:'aria-disabled="true"'}>Reservar por WhatsApp</a><p class="wa-nota">Se abre WhatsApp con tu consulta armada. La disponibilidad y la seña se confirman por ahí.</p></section></div>
- ${S.lb!=null?`<div class="lb"><img src="/fotos/${fo[S.lb]}" alt="${esc(u.nom)}, foto ${S.lb+1}"><button class="pv" data-l="-1" aria-label="Foto anterior">‹</button><button class="nx" data-l="1" aria-label="Foto siguiente">›</button><button class="cl" data-lc aria-label="Cerrar foto">×</button><span>${S.lb+1} de ${fo.length}</span></div>`:''}`;
+ ${S.lb!=null?`<div class="lb"><img src="/fotos/${fo[S.lb]}?v=${V}" alt="${esc(u.nom)}, foto ${S.lb+1}"><button class="pv" data-l="-1" aria-label="Foto anterior">‹</button><button class="nx" data-l="1" aria-label="Foto siguiente">›</button><button class="cl" data-lc aria-label="Cerrar foto">×</button><span>${S.lb+1} de ${fo.length}</span></div>`:''}`;
  const ng=document.querySelector('.gal');if(ng)ng.scrollLeft=gs}
 dlg.addEventListener('click',e=>{const t=e.target,b=t.closest('button');if(t===dlg||b?.hasAttribute('data-c')){dlg.close();return}if(!b)return;
  if(b.dataset.g){S.lb=Number(b.dataset.g);dibu()}else if(b.dataset.l){const n=FOTOS[S.u].length;S.lb=(S.lb+Number(b.dataset.l)+n)%n;dibu()}else if(b.hasAttribute('data-lc')){S.lb=null;dibu()}
